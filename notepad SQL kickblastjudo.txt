@@ -1,0 +1,202 @@
+CREATE DATABASE kickblastjudo;
+GO
+USE [kickblastjudo]
+GO
+/****** Object:  Table [dbo].[admin]    Script Date: 7/29/2025 5:04:22 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[admin](
+	[adminid] [varchar](50) NOT NULL,
+	[username] [varchar](50) NULL,
+	[password] [varchar](50) NULL,
+ CONSTRAINT [PK_admin] PRIMARY KEY CLUSTERED 
+(
+	[adminid] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[athlete]    Script Date: 7/29/2025 5:04:22 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[athlete](
+	[athleteid] [varchar](50) NOT NULL,
+	[f_name] [varchar](50) NULL,
+	[l_name] [varchar](50) NULL,
+	[dateofbirth] [varchar](50) NULL,
+	[gender] [varchar](50) NULL,
+	[address] [varchar](50) NULL,
+	[plan_id] [varchar](50) NULL,
+	[current_wegith] [varchar](50) NULL,
+	[wegith_category] [varchar](50) NULL,
+	[apply_id] [varchar](50) NULL,
+	[coaching2_id] [varchar](50) NULL,
+	[passwod] [varchar](50) NULL,
+	[fee_no] [decimal](18, 2) NULL,
+ CONSTRAINT [PK_athlete] PRIMARY KEY CLUSTERED 
+(
+	[athleteid] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[coachingplan1]    Script Date: 7/29/2025 5:04:22 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[coachingplan1](
+	[coaching_id1] [varchar](50) NOT NULL,
+	[hourfee] [decimal](18, 2) NULL,
+ CONSTRAINT [PK_coachingplan1] PRIMARY KEY CLUSTERED 
+(
+	[coaching_id1] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[coachingplan2]    Script Date: 7/29/2025 5:04:22 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[coachingplan2](
+	[coaching_id2] [varchar](50) NOT NULL,
+	[athleteid] [varchar](50) NULL,
+	[coaching_id1] [varchar](50) NULL,
+	[hourefee] [decimal](18, 2) NULL,
+	[week1] [varchar](50) NULL,
+	[week2] [varchar](50) NULL,
+	[week3] [varchar](50) NULL,
+	[week4] [varchar](50) NULL,
+	[allhours] [varchar](50) NULL,
+ CONSTRAINT [PK_coachingplan2] PRIMARY KEY CLUSTERED 
+(
+	[coaching_id2] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[compition1]    Script Date: 7/29/2025 5:04:22 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[compition1](
+	[compition_id1] [varchar](50) NOT NULL,
+	[name] [varchar](50) NULL,
+	[fee] [decimal](18, 2) NULL,
+	[date] [varchar](50) NULL,
+	[time] [varchar](50) NULL,
+	[wegithcategory] [varchar](50) NULL,
+ CONSTRAINT [PK_compition1] PRIMARY KEY CLUSTERED 
+(
+	[compition_id1] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[compition2]    Script Date: 7/29/2025 5:04:22 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[compition2](
+	[applyid] [varchar](50) NOT NULL,
+	[compition_id] [varchar](50) NULL,
+	[fee] [decimal](18, 2) NULL,
+	[category] [varchar](50) NULL,
+	[athleteid] [varchar](50) NULL,
+	[plan_id] [varchar](50) NULL,
+	[current_weighr] [varchar](50) NULL,
+	[plan_id2] [varchar](50) NULL,
+ CONSTRAINT [PK_compition2] PRIMARY KEY CLUSTERED 
+(
+	[applyid] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[monthlyfees]    Script Date: 3/10/2025 5:04:22 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[monthlyfees](
+	[fee_no] [varchar](50) NOT NULL,
+	[tranning_plan_fee] [decimal](18, 2) NULL,
+	[coaching_fee] [decimal](18, 2) NULL,
+	[compition_fee] [decimal](18, 2) NULL,
+	[total_fee] [decimal](18, 2) NULL,
+ CONSTRAINT [PK_monthlyfees] PRIMARY KEY CLUSTERED 
+(
+	[fee_no] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tranningpaln2]    Script Date: 7/29/2025 5:04:22 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tranningpaln2](
+	[plan_id2] [varchar](50) NOT NULL,
+	[name] [varchar](50) NULL,
+ CONSTRAINT [PK_tranningpaln2] PRIMARY KEY CLUSTERED 
+(
+	[plan_id2] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tranningplan1]    Script Date: 7/29/2025 5:04:22 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tranningplan1](
+	[plan_id] [varchar](50) NOT NULL,
+	[plan_name] [varchar](50) NULL,
+	[week_fee] [decimal](18, 2) NULL,
+ CONSTRAINT [PK_tranningplan1] PRIMARY KEY CLUSTERED 
+(
+	[plan_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+INSERT [dbo].[admin] ([adminid], [username], [password]) VALUES (N'001', N'admin', N'admin1234')
+GO
+INSERT [dbo].[athlete] ([athleteid], [f_name], [l_name], [dateofbirth], [gender], [address], [plan_id], [current_wegith], [wegith_category], [apply_id], [coaching2_id], [passwod], [fee_no]) VALUES (N'1', N'kin', N'leo', N'2025-03-10', N'male', N'Negombo', N'3', N'90', N'Flyweight', NULL, N'1', N'kin123', NULL)
+GO
+INSERT [dbo].[athlete] ([athleteid], [f_name], [l_name], [dateofbirth], [gender], [address], [plan_id], [current_wegith], [wegith_category], [apply_id], [coaching2_id], [passwod], [fee_no]) VALUES (N'2', N'minushi', N'minu', N'2025-03-10', N'female', N'negombo', N'3', N'70', N'Lightweight', N'3', N'2', N'minu123', NULL)
+GO
+INSERT [dbo].[athlete] ([athleteid], [f_name], [l_name], [dateofbirth], [gender], [address], [plan_id], [current_wegith], [wegith_category], [apply_id], [coaching2_id], [passwod], [fee_no]) VALUES (N'4', N'sashen', N'dilusha', N'2025-03-10', N'male', N'colombo CTV', N'Intermediate', N'89', N'Middleweight', NULL, NULL, N'sashen123', NULL)
+GO
+INSERT [dbo].[coachingplan1] ([coaching_id1], [hourfee]) VALUES (N'01', CAST(90.50 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[coachingplan2] ([coaching_id2], [athleteid], [coaching_id1], [hourefee], [week1], [week2], [week3], [week4], [allhours]) VALUES (N'1', N'1', N'01', CAST(90.50 AS Decimal(18, 2)), N'5', N'5', N'1', N'2', N'13')
+GO
+INSERT [dbo].[compition1] ([compition_id1], [name], [fee], [date], [time], [wegithcategory]) VALUES (N'1', N'Marthen', CAST(220.00 AS Decimal(18, 2)), N'2025-03-10', N'9.00 a.m', N'Lightweight')
+GO
+INSERT [dbo].[compition1] ([compition_id1], [name], [fee], [date], [time], [wegithcategory]) VALUES (N'2', N'ABC', CAST(500.00 AS Decimal(18, 2)), N'2025-03-10', N'', N'Heavyweight')
+GO
+INSERT [dbo].[compition1] ([compition_id1], [name], [fee], [date], [time], [wegithcategory]) VALUES (N'3', N'relay', CAST(250.00 AS Decimal(18, 2)), N'2025-03-10', N'10.00a.m', N'Lightweight')
+GO
+INSERT [dbo].[compition2] ([applyid], [compition_id], [fee], [category], [athleteid], [plan_id], [current_weighr], [plan_id2]) VALUES (N'1', N'1', CAST(220.00 AS Decimal(18, 2)), N'Lightweight', N'2', N'3', N'Lightweight', N'3')
+GO
+INSERT [dbo].[compition2] ([applyid], [compition_id], [fee], [category], [athleteid], [plan_id], [current_weighr], [plan_id2]) VALUES (N'2', N'1', CAST(220.00 AS Decimal(18, 2)), N'Lightweight', N'2', N'3', N'Lightweight', N'3')
+GO
+INSERT [dbo].[compition2] ([applyid], [compition_id], [fee], [category], [athleteid], [plan_id], [current_weighr], [plan_id2]) VALUES (N'3', N'1', CAST(220.00 AS Decimal(18, 2)), N'Lightweight', N'2', N'3', N'Lightweight', N'3')
+GO
+INSERT [dbo].[monthlyfees] ([fee_no], [tranning_plan_fee], [coaching_fee], [compition_fee], [total_fee]) VALUES (N'', CAST(1400.00 AS Decimal(18, 2)), CAST(1176.50 AS Decimal(18, 2)), CAST(660.00 AS Decimal(18, 2)), CAST(3236.50 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tranningpaln2] ([plan_id2], [name]) VALUES (N'', N'')
+GO
+INSERT [dbo].[tranningpaln2] ([plan_id2], [name]) VALUES (N'2', N'Intermediate')
+GO
+INSERT [dbo].[tranningpaln2] ([plan_id2], [name]) VALUES (N'3', N'Elite')
+GO
+INSERT [dbo].[tranningplan1] ([plan_id], [plan_name], [week_fee]) VALUES (N'1', N'Beginner', CAST(250.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tranningplan1] ([plan_id], [plan_name], [week_fee]) VALUES (N'2', N'Intermediate', CAST(300.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[tranningplan1] ([plan_id], [plan_name], [week_fee]) VALUES (N'3', N'Elite', CAST(350.00 AS Decimal(18, 2)))
+GO
+SELECT * FROM admin;
